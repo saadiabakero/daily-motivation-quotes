@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily Motivation Quotes</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary: #2563eb;
+    --secondary: #9333ea;
+    --accent: #06b6d4;
+    --dark: #0f172a;
+    --light: #f8fafc;
+    --gray: #64748b;
+    --transition: 0.4s;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; font-family:'Poppins',sans-serif; }
+  body { background: linear-gradient(135deg, #eef2ff, #f8fafc); color: var(--dark); display:flex; flex-direction:column; min-height:100vh; align-items:center; justify-content:center; text-align:center; padding:2rem; }
+
+  h1 { font-size:3rem; margin-bottom:1rem; background: linear-gradient(90deg,var(--primary),var(--secondary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  p { font-size:1.2rem; margin-bottom:2rem; color: var(--gray); max-width:600px; }
+
+  .quote-box {
+    background:white; padding:2rem 2.5rem; border-radius:20px; box-shadow:0 15px 35px rgba(0,0,0,0.08);
+    max-width:700px; transition: transform var(--transition), box-shadow var(--transition);
+  }
+  .quote-box:hover { transform: translateY(-8px); box-shadow:0 25px 50px rgba(0,0,0,0.15); }
+
+  .quote { font-size:1.5rem; margin-bottom:1.5rem; font-style:italic; color:var(--dark); }
+  .author { font-weight:600; font-size:1.1rem; color:var(--primary); }
+
+  button {
+    padding: 0.9rem 2.2rem; font-size:1rem; font-weight:600; border:none; border-radius:40px;
+    background: linear-gradient(90deg,var(--primary),var(--secondary)); color:white; cursor:pointer;
+    box-shadow:0 10px 25px rgba(37,99,235,0.4); transition: transform var(--transition), box-shadow var(--transition);
+  }
+  button:hover { transform: translateY(-3px); box-shadow:0 18px 40px rgba(37,99,235,0.55); }
+
+  footer { margin-top:3rem; color:var(--gray); font-size:0.9rem; }
+
+</style>
+</head>
+<body>
+
+<h1>Daily Motivation Quotes</h1>
+<p>Click the button to get a fresh motivational quote every time!</p>
+
+<div class="quote-box">
+  <div class="quote" id="quote">“The only way to do great work is to love what you do.”</div>
+  <div class="author" id="author">— Steve Jobs</div>
+</div>
+
+<button id="newQuote">Get New Quote</button>
+
+<footer>© 2026 Saadia Bakero. All rights reserved.</footer>
+
+<script>
+  const quotes = [
+    { text: "Success is not final, failure is not fatal: It is the courage to continue that counts.", author: "Winston Churchill" },
+    { text: "Believe you can and you're halfway there.", author: "Theodore Roosevelt" },
+    { text: "Do what you can, with what you have, where you are.", author: "Theodore Roosevelt" },
+    { text: "The secret of getting ahead is getting started.", author: "Mark Twain" },
+    { text: "It always seems impossible until it’s done.", author: "Nelson Mandela" },
+    { text: "Dream big and dare to fail.", author: "Norman Vaughan" },
+    { text: "Hardships often prepare ordinary people for an extraordinary destiny.", author: "C.S. Lewis" },
+    { text: "Don’t watch the clock; do what it does. Keep going.", author: "Sam Levenson" }
+  ];
+
+  const quoteText = document.getElementById("quote");
+  const quoteAuthor = document.getElementById("author");
+  const button = document.getElementById("newQuote");
+
+  button.addEventListener("click", () => {
+    const randomIndex = Math.floor(Math.random() * quotes.length);
+    quoteText.textContent = `“${quotes[randomIndex].text}”`;
+    quoteAuthor.textContent = `— ${quotes[randomIndex].author}`;
+  });
+</script>
+
+</body>
+</html>
+
+
